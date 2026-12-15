@@ -5,7 +5,8 @@ import {
 } from '@angular/common/http';
 import {
   provideRouter,
-  withInMemoryScrolling
+  withInMemoryScrolling,
+  withHashLocation
 } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -21,7 +22,8 @@ export const appConfig: ApplicationConfig = {
       routes,
       withInMemoryScrolling({
         scrollPositionRestoration: 'top'
-      })
+      }),
+      withHashLocation()
     ),
 
     provideHttpClient(
