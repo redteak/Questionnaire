@@ -1,0 +1,108 @@
+<div class="my-survey-page">
+  <div class="page-title">
+    <div class="page-title-div">
+      <h1>我的問券</h1>
+      <p>管理你建立與填寫的問券</p>
+    </div>
+    <button type="button" class="add-survey-btn" (click)="createSurvey()">
+      ＋ 新增問卷
+    </button>
+  </div>
+
+  <div class="survey-list">
+    @for(surveyList of currentSurveys;track surveyList.id){
+    <div class="survey-card">
+
+      <div class="survey-info">
+        <h2>{{surveyList.title}}</h2>
+
+        <div class="survey-detail">
+          <span>建立日期： {{surveyList.startDate}}</span>
+          <span>截止日期： {{surveyList.endDate}}</span>
+          @if(accountData?.permissions === 'admin') {
+          <span>
+            建立者： {{surveyList.surveyCreator}}
+          </span>
+          }
+        </div>
+      </div>
+
+      <div class="survey-status">
+
+        <span class="status" [class.not-published]="surveyList.isPublished === false"
+          [class.not-started]="surveyList.isPublished !== false && getSurveyStatus(surveyList) === '尚未開始'"
+          [class.active]="surveyList.isPublished !== false && getSurveyStatus(surveyList) === '進行中'"
+          [class.expired]="surveyList.isPublished !== false && getSurveyStatus(surveyList) === '已結束'">
+          {{ surveyList.isPublished === false ? '未發布' : getSurveyStatus(surveyList) }}
+        </span>
+
+      </div>
+
+      <div class="survey-action">
+        <button type="button" class="btn-delete" (click)="deleteSurvey(surveyList)">
+          刪除問卷
+        </button>
+
+        @if (
+        surveyList.isPublished === false ||
+        getSurveyStatus(surveyList) === '尚未開始'
+        ) {
+
+        <!-- 未發布或尚未開始 -->
+        <button type="button" class="btn-view" (click)="previewSurvey(surveyList)">
+          問卷預覽
+        </button>
+
+        <button type="button" class="btn-edit" (click)="editSurvey(surveyList)">
+          編輯
+        </button>
+
+        }
+        @else if (getSurveyStatus(surveyList) === '進行中') {
+
+        <!-- 進行中 -->
+        <button type="button" class="btn-view" (click)="previewSurvey(surveyList)">
+          問卷預覽
+        </button>
+
+        <button type="button" class="btn-edit" (click)="changeSurveys(surveyList)">
+          查看回答
+        </button>
+
+        }
+        @else {
+
+        <!-- 已結束 -->
+        <button type="button" class="btn-view" (click)="changeSurveys(surveyList)">
+          查看結果
+        </button>
+
+        <button type="button" class="btn-edit" (click)="copySurvey(surveyList.id)">
+          複製問卷
+        </button>
+
+        }
+
+
+      </div>
+
+    </div>
+    }
+
+    <div class="pagination">
+      <button class="page-btn" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+        上一頁
+      </button>
+
+      @for(page of [].constructor(totalPages);track $index){
+      <button class="page-number-btn" (click)="changePage($index + 1)" [class.active]="currentPage === $index + 1">
+        {{$index + 1}}
+      </button>
+      }
+
+      <button class="page-btn" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+        下一頁
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,302 @@
+<div class="divBackground">
+
+  <div class="loginblock">
+
+    <!-- =========================
+        左半邊：歡迎區
+    ========================== -->
+    <div class="login-left">
+
+      <h1>Welcome</h1>
+
+      <p>
+        歡迎回來！
+      </p>
+
+      <p class="description">
+        登入你的帳號，<br>
+        開始使用我們的服務。
+      </p>
+
+    </div>
+
+
+    <!-- =========================
+        右半邊：登入區
+    ========================== -->
+    <div class="login-right">
+
+      <form [formGroup]="loginForm" (ngSubmit)="Login()">
+
+        <h2>登入</h2>
+
+
+        <!-- =========================
+            帳號
+        ========================== -->
+        <div class="input-group">
+
+          <label for="account">
+            帳號
+          </label>
+
+          <input id="account" name="account" type="text" placeholder="請輸入帳號" formControlName="account">
+
+        </div>
+
+
+        <!-- =========================
+            密碼
+        ========================== -->
+        <div class="input-group">
+
+          <label for="password">
+            密碼
+          </label>
+
+          <div class="password-group">
+
+            <input id="password" name="password" [type]="showPassword ? 'text' : 'password'" placeholder="請輸入密碼"
+              formControlName="password">
+
+            <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+              {{ showPassword ? '👁' : '👁‍🗨' }}
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+            記住我 / 忘記密碼
+        ========================== -->
+        <div class="login-options">
+
+          <label>
+
+            <input id="rememberAccount" name="rememberAccount" type="checkbox" formControlName="rememberAccount">
+
+            記住我
+
+          </label>
+
+
+          <a href="javascript:void(0)" (click)="forgotPassword()">
+            忘記密碼？
+          </a>
+
+        </div>
+
+
+        <!-- =========================
+            登入按鈕
+        ========================== -->
+        <button type="submit" class="login-btn">
+          登入
+        </button>
+
+
+        <!-- =========================
+            註冊
+        ========================== -->
+        <p class="register-text">
+
+          還沒有帳號？
+
+          <a href="javascript:void(0)" (click)="openRegister()">
+            立即註冊
+          </a>
+
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- ==================================================
+    註冊 Modal
+================================================== -->
+
+@if (showRegisterModal) {
+
+<div class="modal-overlay" (click)="closeRegister()">
+
+  <div class="register-modal" (click)="$event.stopPropagation()">
+
+    <!-- =========================
+          Modal 標題
+      ========================== -->
+    <div class="modal-header">
+
+      <div>
+
+        <h2>
+          註冊帳號
+        </h2>
+
+        <p>
+          建立您的使用者帳號
+        </p>
+
+      </div>
+
+
+      <button type="button" class="close-btn" (click)="closeRegister()">
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- =========================
+          註冊表單
+      ========================== -->
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+
+      <!-- =========================
+            名稱
+        ========================== -->
+      <div class="form-group">
+
+        <label for="register-userName">
+
+          名稱
+
+          <span>
+            *
+          </span>
+
+        </label>
+
+
+        <!-- 名稱 -->
+        <input id="register-userName" type="text" formControlName="userName" placeholder="請輸入您的名稱"
+          (keydown)="preventSpace($event, 'userName')" (input)="checkWhitespace('userName')">
+
+
+        @if (
+        registerForm.get('userName')?.touched &&
+        registerForm.get('userName')?.invalid
+        ) {
+        <small>
+          @if (registerForm.get('userName')?.hasError('required')) {
+          請輸入名稱
+          }
+          @else if (registerForm.get('userName')?.hasError('whitespace')) {
+          不可以輸入空白
+          }
+        </small>
+        }
+
+      </div>
+
+
+
+      <!-- =========================
+            帳號
+        ========================== -->
+      <div class="form-group">
+
+        <label for="register-account">
+
+          帳號
+
+          <span>
+            *
+          </span>
+
+        </label>
+
+
+        <!-- 帳號 -->
+        <input id="register-account" type="text" formControlName="account" placeholder="請輸入帳號"
+          (keydown)="preventSpace($event, 'account')" (input)="checkWhitespace('account')">
+
+
+        @if (
+        registerForm.get('account')?.touched &&
+        registerForm.get('account')?.invalid
+        ) {
+        <small>
+          @if (registerForm.get('account')?.hasError('required')) {
+          請輸入帳號
+          }
+          @else if (registerForm.get('account')?.hasError('whitespace')) {
+          不可以輸入空白
+          }
+        </small>
+        }
+
+      </div>
+
+
+
+      <!-- =========================
+            密碼
+        ========================== -->
+      <div class="form-group">
+
+        <label for="register-password">
+
+          密碼
+
+          <span>
+            *
+          </span>
+
+        </label>
+
+
+        <!-- 密碼 -->
+        <input id="register-password" type="text" formControlName="password" placeholder="請輸入密碼"
+          (keydown)="preventSpace($event, 'password')" (input)="checkWhitespace('password')">
+
+        @if (
+        registerForm.get('password')?.touched &&
+        registerForm.get('password')?.invalid
+        ) {
+        <small>
+          @if (registerForm.get('password')?.hasError('required')) {
+          請輸入密碼
+          }
+          @else if (registerForm.get('password')?.hasError('whitespace')) {
+          不可以輸入空白
+          }
+        </small>
+        }
+
+      </div>
+
+
+
+      <!-- =========================
+            Modal 按鈕
+        ========================== -->
+      <div class="modal-buttons">
+
+        <button type="button" class="cancel-btn" (click)="closeRegister()">
+          取消
+        </button>
+
+
+        <button type="submit" class="register-btn">
+          註冊
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+}

@@ -1,0 +1,480 @@
+<div class="add-survey-container">
+
+  <!-- ================================================
+       頁面標題
+  ================================================= -->
+
+  <div class="page-header">
+
+    <h1>
+      {{ surveyId ? '編輯問卷' : copyId ? '複製問卷' : '新增問卷' }}
+    </h1>
+
+    <p>
+      {{ surveyId ? '修改問卷內容' : copyId ? '建立一份問卷副本' : '建立一份新的問卷' }}
+    </p>
+
+  </div>
+
+
+  <!-- ================================================
+       問卷基本資料
+  ================================================= -->
+
+  <form [formGroup]="surveyForm" (ngSubmit)="submit()">
+
+    <section class="form-section">
+
+      <div class="section-title">
+
+        <h2>問卷基本資料</h2>
+
+      </div>
+
+
+      <!-- ==============================================
+           問卷名稱
+      =============================================== -->
+
+      <div class="form-group">
+
+        <label>
+          問卷名稱
+          <span>*</span>
+        </label>
+
+        <input type="text" formControlName="surveyTitle" placeholder="請輸入問卷名稱">
+
+        @if (
+        surveyForm.get('surveyTitle')?.touched &&
+        surveyForm.get('surveyTitle')?.invalid
+        ) {
+
+        <small>
+          請輸入問卷名稱
+        </small>
+
+        }
+
+      </div>
+
+
+      <!-- ==============================================
+           問卷 Icon + 說明
+      =============================================== -->
+
+      <div class="form-group">
+
+        <div class="form-group">
+
+          <label>
+            問卷圖示
+            <span>*</span>
+          </label>
+
+          <select formControlName="icon">
+
+            <option value="1F4BC">
+              💼 工作
+            </option>
+
+            <option value="1F4DD">
+              📝 問卷
+            </option>
+
+            <option value="1F4CB">
+              📋 調查
+            </option>
+
+            <option value="1F4A1">
+              💡 意見
+            </option>
+
+            <option value="2764">
+              ❤️ 滿意度
+            </option>
+
+            <option value="1F3AF">
+              🎯 活動
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <label>
+          問卷說明
+        </label>
+
+        <textarea formControlName="suveryIntroduce" rows="4" placeholder="請輸入問卷說明"></textarea>
+
+                <!-- 是否發布 -->
+
+        <div class="form-group">
+          <label>
+            是否發布
+          </label>
+
+          <select formControlName="isPublished">
+            <option [ngValue]="false">
+              暫不發布
+            </option>
+
+            <option [ngValue]="true">
+              立即發布
+            </option>
+          </select>
+
+          <small>
+            暫不發布的問卷不會公開給一般使用者填寫。
+          </small>
+        </div>
+
+      </div>
+
+
+      <!-- ==============================================
+           日期 / 作答時間
+      =============================================== -->
+
+      <div class="date-row">
+
+        <!-- 開始日期 -->
+
+        <div class="form-group">
+
+          <label>
+            開始日期
+            <span>*</span>
+          </label>
+
+          <input type="date" formControlName="startDate" [min]="today" (change)="updateEndDateMin()">
+
+        </div>
+
+
+        <!-- 結束日期 -->
+
+        <div class="form-group">
+
+          <label>
+            結束日期
+            <span>*</span>
+          </label>
+
+          <input type="date" formControlName="endDate" [min]="minEndDate">
+
+        </div>
+
+
+        <!-- 預計作答時間 -->
+
+        <div class="form-group">
+
+          <label>
+            預計作答時間
+            <span>*</span>
+          </label>
+
+          <select formControlName="answerTime">
+
+            <option value="1">
+              1 分鐘
+            </option>
+
+            <option value="2">
+              2 分鐘
+            </option>
+
+            <option value="3">
+              3 分鐘
+            </option>
+
+            <option value="5">
+              5 分鐘
+            </option>
+
+            <option value="10">
+              10 分鐘
+            </option>
+
+            <option value="15">
+              15 分鐘
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================================================
+         問卷問題
+    ================================================= -->
+
+    <section class="form-section">
+
+      <div class="section-title">
+
+        <h2>
+          問卷問題
+        </h2>
+
+        <button type="button" class="add-question-btn" (click)="addQuestion()">
+          ＋ 新增問題
+        </button>
+
+      </div>
+
+
+      <!-- ==============================================
+           問題 FormArray
+      =============================================== -->
+
+      <div formArrayName="questions">
+
+        @for (
+        question of questionArray.controls;
+        track question;
+        let questionIndex = $index
+        ) {
+
+        <!-- ============================================
+               單一問題
+          ============================================= -->
+
+        <div class="question-card" [formGroupName]="questionIndex">
+
+
+          <!-- ==========================================
+                 題目標題列
+            =========================================== -->
+
+          <div class="question-header">
+
+            <div class="question-number">
+              {{ questionIndex + 1 }}
+            </div>
+
+            <div class="question-actions">
+
+              <button type="button" class="add-question-btn" (click)="addQuestion(questionIndex)">
+                ＋ 新增問題
+              </button>
+
+              <button type="button" class="delete-btn" (click)="deleteQuestion(questionIndex)">
+                刪除
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- ==========================================
+                 題目
+            =========================================== -->
+
+          <div class="form-group">
+
+            <label>
+              題目
+              <span>*</span>
+            </label>
+
+            <input type="text" formControlName="questionTitle" placeholder="請輸入問題">
+
+          </div>
+
+
+          <!-- ==========================================
+                 題型
+            =========================================== -->
+
+          <div class="form-group">
+
+            <label>
+              題型
+            </label>
+
+            <select formControlName="questionType" (change)="changeQuestionType(questionIndex)">
+
+              <option value="radio">
+                單選題
+              </option>
+
+              <option value="select">
+                下拉選單
+              </option>
+
+              <option value="text">
+                文字題
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- ==========================================
+                 是否必填
+            =========================================== -->
+
+          <div class="form-group">
+
+            <label>
+              是否必填
+            </label>
+
+            <select formControlName="required">
+
+              <option [ngValue]="false">
+                非必填
+              </option>
+
+              <option [ngValue]="true">
+                必填
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- ==========================================
+                 選項
+                 文字題不顯示
+            =========================================== -->
+
+          @if (
+          question.get('questionType')?.value !== 'text'
+          ) {
+
+          <div class="options-section">
+
+
+            <!-- 選項標題 -->
+
+            <div class="options-header">
+
+              <label>
+                選項
+              </label>
+
+              <button type="button" class="add-option-btn" (click)="addOption(questionIndex)">
+                ＋ 新增選項
+              </button>
+
+            </div>
+
+
+            <!-- ======================================
+                     選項 FormArray
+                ======================================= -->
+
+            <div formArrayName="options">
+
+              @for (
+              option of getOptions(questionIndex).controls;
+              track $index
+              ) {
+
+              <div class="option-row">
+
+                <!-- 選項編號 -->
+
+                <span>
+                  {{ $index + 1 }}
+                </span>
+
+
+                <!-- 選項內容 -->
+
+                <input type="text" [formControlName]="$index" placeholder="請輸入選項">
+
+
+                <!-- 刪除選項 -->
+
+                <button type="button" class="delete-option-btn" (click)="deleteOption(
+                          questionIndex,
+                          $index
+                        )">
+                  ×
+                </button>
+
+              </div>
+
+              }
+
+            </div>
+
+          </div>
+
+          }
+
+        </div>
+
+        }
+
+      </div>
+
+
+      <!-- ==============================================
+           尚未新增問題
+      =============================================== -->
+
+      @if (questionArray.length === 0) {
+
+      <div class="empty-question">
+
+        <p>
+          目前還沒有問題
+        </p>
+
+        <button type="button" (click)="addQuestion()">
+          ＋ 新增第一個問題
+        </button>
+
+      </div>
+
+      }
+
+    </section>
+
+
+    <!-- ================================================
+         底部按鈕
+    ================================================= -->
+
+    <div class="form-buttons">
+
+      <!-- 取消 -->
+
+      <button type="button" class="cancel-btn" routerLink="/my-questionnaire">
+        取消
+      </button>
+
+
+      <!-- 建立問卷 -->
+
+      <button type="submit" class="submit-btn" [disabled]="saving || loading">
+        {{
+        saving
+        ? '儲存中...'
+        : surveyId
+        ? '儲存修改'
+        : copyId
+        ? '建立問卷副本'
+        : '建立問卷'
+        }}
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

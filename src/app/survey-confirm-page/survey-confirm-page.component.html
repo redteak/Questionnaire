@@ -1,0 +1,119 @@
+<div class="survey-page">
+  <main class="survey-container">
+    <section class="survey-header">
+      <div class="survey-icon">{{ displayIcon(surveyIcon) }}</div>
+      <h1>{{ surveyTitle }}</h1>
+      <p class="survey-introduce">{{ surveyIntroduce }}</p>
+      <div class="survey-meta">
+        <span>開始日期：{{ startDate }}</span>
+        <span>截止日期：{{ endDate }}</span>
+
+        <span class="publish-status" [class.not-published]="surveyData?.isPublished === false"
+          [class.published]="surveyData?.isPublished === true">
+          發布狀態：
+          {{ surveyData?.isPublished === true ? '已發布' : '未發布' }}
+        </span>
+      </div>
+    </section>
+
+    <section class="survey-content">
+      @if (loading) {
+      <p>問卷資料載入中...</p>
+      } @else {
+      <!-- 建立、複製、編輯問卷確認 -->
+      @if (
+      (mode === 'create' || mode === 'copy' || mode === 'edit')
+      && surveyData
+      ) {
+      @for (question of surveyData.questions; track $index) {
+      <article class="question-card">
+        <div class="question-title">
+          <span class="question-number">{{ $index + 1 }}</span>
+
+          <h2>
+            {{ question.title }}
+
+            @if (question.isRequired) {
+            <span class="required">（必填）</span>
+            }
+          </h2>
+        </div>
+
+        <div class="question-type">
+          @if (question.type === 'TEXT') {
+          文字題
+          } @else if (question.type === 'MULTIPLE') {
+          複選題
+          } @else {
+          單選題
+          }
+        </div>
+
+        @if (question.type !== 'TEXT') {
+        <div class="question-options">
+          @for (option of question.options; track $index) {
+          <div class="option">
+            (選項 {{ $index + 1 }}) {{ option.optionText }}
+          </div>
+          }
+        </div>
+        }
+      </article>
+      }
+      }
+
+      <!-- 使用者回答確認：使用資料庫問卷 -->
+      @if (mode === 'answer' && surveyData) {
+      @for (question of questionArray.controls; track $index) {
+      <article class="question-card">
+        <div class="question-title">
+          <span class="question-number">{{ $index + 1 }}</span>
+          <h2>
+            {{ question.value.questionTitle }}
+            @if (question.value.required) {
+            <span class="required">（必填）</span>
+            }
+          </h2>
+        </div>
+
+        <div class="question-type">
+          @if (question.value.questionType === 'TEXT') {
+          文字題
+          } @else if (question.value.questionType === 'MULTIPLE') {
+          複選題
+          } @else {
+          單選題
+          }
+        </div>
+
+        <div class="answer-preview">
+          <span>您的答案：</span>
+          <strong>{{ getAnswerDisplay(question.value) }}</strong>
+        </div>
+      </article>
+      }
+      }
+
+      <div class="survey-submit">
+        <button type="button" class="submit-btn" (click)="back()" [disabled]="submitting">
+          返回修改
+        </button>
+
+        <button type="button" class="submit-btn" (click)="submit()" [disabled]="submitting || loading">
+          @if (submitting) {
+          提交中...
+          } @else if (
+          mode === 'create' ||
+          mode === 'copy' ||
+          mode === 'edit'
+          ) {
+          確認送出
+          } @else {
+          確認提交
+          }
+        </button>
+      </div>
+      }
+    </section>
+  </main>
+</div>

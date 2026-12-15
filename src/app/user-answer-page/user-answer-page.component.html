@@ -1,0 +1,259 @@
+<div class="survey-page">
+  <main class="survey-container">
+
+    @if (loading) {
+    <p>問卷載入中...</p>
+    } @else if (surveyData) {
+
+    <!-- 問卷標題 -->
+    <section class="survey-header">
+
+      <div class="survey-icon">
+        {{ displayIcon(surveyData.icon) }}
+      </div>
+
+      <h1>{{ surveyData.title }}</h1>
+
+      <p class="survey-introduce">
+        {{ surveyData.description }}
+      </p>
+
+      <div class="survey-meta">
+        <span>開始日期：{{ surveyData.startDate }}</span>
+        <span>截止日期：{{ surveyData.endDate }}</span>
+        <span>狀態：{{ surveyStatus }}</span>
+      </div>
+
+      @if (hasAnswered) {
+      <p class="answer-status">
+        @if (isEditing) {
+        目前為編輯模式，可以修改原本的回答。
+        } @else {
+        你已經填寫過這份問卷，可以查看原本的回答。
+        }
+      </p>
+      }
+
+    </section>
+
+    <!-- 問卷內容 -->
+    <section class="survey-content">
+
+      <form [formGroup]="answerform">
+
+        <div formArrayName="questions">
+
+          @for (question of questionArray.controls; track $index) {
+
+          <article class="question-card" [formGroupName]="$index">
+
+            <!-- 題目標題 -->
+            <div class="question-title">
+
+              <span class="question-number">
+                {{ $index + 1 }}
+              </span>
+
+              <h2>
+                {{ question.get('questionTitle')?.value }}
+              </h2>
+
+              @if (question.get('required')?.value) {
+              <span class="required">(必填)</span>
+              } @else {
+              <span class="optional">(非必填)</span>
+              }
+
+            </div>
+
+            <div class="question-options">
+
+              <!-- =========================
+                       查看模式：只顯示答案文字
+                  ========================== -->
+              @if (hasAnswered && !isEditing) {
+
+              <div class="answer-display">
+
+                @if (
+                ['TEXT', 'text'].includes(
+                question.get('questionType')?.value
+                )
+                ) {
+
+                <p class="answer-text">
+                  {{
+                  question.get('answer')?.value || '未填寫'
+                  }}
+                </p>
+
+                } @else {
+
+                @if (
+                isAnswerArray(
+                question.get('answer')?.value
+                )
+                ) {
+
+                @if (
+                question.get('answer')?.value.length > 0
+                ) {
+
+                @for (
+                optionId of question.get('answer')?.value;
+                track optionId
+                ) {
+
+                <p class="answer-text">
+                  {{
+                  getOptionText(question, optionId) ||
+                  '找不到對應的選項'
+                  }}
+                </p>
+
+                }
+
+                } @else {
+
+                <p class="answer-text">未填寫</p>
+
+                }
+
+                } @else {
+
+                <p class="answer-text">
+                  {{
+                  getOptionText(
+                  question,
+                  question.get('answer')?.value
+                  ) || '未填寫'
+                  }}
+                </p>
+
+                }
+
+                }
+
+              </div>
+
+              } @else {
+
+              <!-- =========================
+                         編輯模式：文字題
+                    ========================== -->
+              @if (
+              ['TEXT', 'text'].includes(
+              question.get('questionType')?.value
+              )
+              ) {
+
+              <textarea class="answer-input" formControlName="answer" placeholder="請輸入您的答案" rows="5"></textarea>
+
+              }
+
+              <!-- =========================
+                         編輯模式：單選題
+                    ========================== -->
+              @else if (
+              ['SINGLE', 'radio'].includes(
+              question.get('questionType')?.value
+              )
+              ) {
+
+              @for (
+              option of question.get('options')?.value;
+              track option.id
+              ) {
+
+              <label class="option">
+
+                <input type="radio" formControlName="answer" [value]="option.id">
+
+                {{ option.optionText }}
+
+              </label>
+
+              }
+
+              }
+
+              <!-- =========================
+                         編輯模式：複選題
+                    ========================== -->
+              @else if (
+              ['MULTIPLE', 'checkbox'].includes(
+              question.get('questionType')?.value
+              )
+              ) {
+
+              @for (
+              option of question.get('options')?.value;
+              track option.id
+              ) {
+
+              <label class="option">
+
+                <input type="checkbox" [checked]="
+  isOptionSelected(
+    question.get('answer')?.value,
+    option.id
+  )
+" (change)="
+                              toggleOption($index, option.id, $event)
+                            ">
+
+                {{ option.optionText }}
+
+              </label>
+
+              }
+
+              } @else {
+
+              <p>
+                無法辨識題型：
+                {{ question.get('questionType')?.value }}
+              </p>
+
+              }
+
+              }
+
+            </div>
+
+          </article>
+
+          }
+
+        </div>
+
+      </form>
+
+      <!-- 底部按鈕 -->
+      <div class="survey-submit">
+
+        @if (hasAnswered && !isEditing) {
+
+        <button type="button" class="submit-btn" (click)="enableEditing()">
+          編輯回答
+        </button>
+
+        } @else {
+
+        <button type="button" class="submit-btn" [disabled]="
+                surveyStatus !== '進行中' ||
+                !surveyData.isPublished
+              " (click)="submitCheck()">
+          {{ hasAnswered ? '確認修改' : '提交問卷' }}
+        </button>
+
+        }
+
+      </div>
+
+    </section>
+
+    }
+
+  </main>
+</div>

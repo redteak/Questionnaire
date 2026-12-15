@@ -1,0 +1,481 @@
+<div class="management-page">
+
+  <!-- ========================= -->
+  <!-- 頁面標題 -->
+  <!-- ========================= -->
+
+  <div class="page-title">
+
+    <div class="page-title-div">
+
+      <h1>帳號管理</h1>
+
+      <p>
+        管理系統中的所有使用者帳號
+      </p>
+
+    </div>
+
+
+    <button type="button" class="add-account-btn" (click)="addAccount()">
+      ＋ 新增帳號
+    </button>
+
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- 帳號管理區 -->
+  <!-- ========================= -->
+  @if (isLoadingAccounts) {
+  <p>正在載入帳號資料...</p>
+  }
+
+  @if (accountError) {
+  <p class="error-message">{{ accountError }}</p>
+  <button type="button" (click)="loadAccounts()">重新載入</button>
+  }
+
+  @if (saveError && showModal) {
+  <p class="error-message">{{ saveError }}</p>
+  }
+  <div class="account-container">
+
+
+    <!-- ========================= -->
+    <!-- 搜尋 -->
+    <!-- ========================= -->
+
+    <div class="search-area">
+
+      <div class="search-box">
+
+        <span class="search-icon">
+          🔍
+        </span>
+
+        <input type="text" placeholder="搜尋使用者名稱或帳號..." [(ngModel)]="searchText" (input)="searchAccount()">
+
+      </div>
+
+      <div class="account-count">
+
+        共
+        <strong>
+          {{ filteredAccounts.length }}
+        </strong>
+        個帳號
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- 帳號列表 -->
+    <!-- ========================= -->
+
+    <div class="account-table">
+
+
+      <!-- 表頭 -->
+
+      <div class="table-header">
+
+        <div>
+          使用者名稱
+        </div>
+
+        <div>
+          帳號
+        </div>
+
+        <div>
+          權限
+        </div>
+
+        <div>
+          狀態
+        </div>
+
+        <div>
+          操作
+        </div>
+
+      </div>
+
+
+      <!-- ========================= -->
+      <!-- 資料 -->
+      <!-- ========================= -->
+
+      @for (
+      account of currentAccounts;
+      track account.account
+      ) {
+
+      <div class="table-row">
+
+
+        <!-- 使用者名稱 -->
+
+        <div class="user-name">
+
+          <div class="user-avatar">
+            {{ account.userName.charAt(0) }}
+          </div>
+
+          <span>
+            {{ account.userName }}
+          </span>
+
+        </div>
+
+
+        <!-- 帳號 -->
+
+        <div class="account-name">
+
+          {{ account.account }}
+
+        </div>
+
+
+        <!-- 權限 -->
+
+        <div>
+
+          <span class="permission" [class.admin]="
+                account.permissions === 'admin'
+              ">
+
+            {{
+            getPermissionText(
+            account.permissions
+            )
+            }}
+
+          </span>
+
+        </div>
+
+
+        <!-- 狀態 -->
+
+        <div>
+
+          <span class="status" [class.active]="
+                account.status === 'active'
+              " [class.inactive]="
+                account.status === 'inactive'
+              ">
+
+            {{
+            account.status === 'active'
+            ? '啟用'
+            : '停用'
+            }}
+
+          </span>
+
+        </div>
+
+
+        <!-- 操作 -->
+
+        <div class="action-area">
+
+          <!-- 修改：自己也可以修改 -->
+          <button type="button" class="edit-btn" (click)="editAccount($index)">
+            ✏️ 修改
+          </button>
+
+
+          @if (isCurrentUser(account)) {
+
+          <!-- 自己的帳號 -->
+          <span class="my-account">
+            您自己
+          </span>
+
+          } @else {
+
+          <!-- 其他帳號才可以修改狀態 -->
+          <button type="button" class="status-btn" [class.enable]="account.status === 'inactive'"
+            (click)="toggleStatus(account)">
+            {{
+            account.status === 'active'
+            ? '停用'
+            : '啟用'
+            }}
+          </button>
+
+
+          <!-- 其他帳號才可以刪除 -->
+          <button type="button" class="delete-btn" (click)="deleteAccount(account)">
+            刪除
+          </button>
+
+          }
+
+        </div>
+
+      </div>
+
+      }
+
+
+      <!-- ========================= -->
+      <!-- 沒有資料 -->
+      <!-- ========================= -->
+
+      @if (currentAccounts.length === 0) {
+
+      <div class="empty-data">
+
+        <div class="empty-icon">
+          🔍
+        </div>
+
+        <p>
+          找不到符合的帳號
+        </p>
+
+      </div>
+
+      }
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- 分頁 -->
+    <!-- ========================= -->
+
+    @if (totalPages > 0) {
+
+    <div class="pagination">
+
+      <button class="page-btn" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+        上一頁
+      </button>
+
+
+      @for (
+      page of [].constructor(totalPages);
+      track $index
+      ) {
+
+      <button class="page-number-btn" (click)="changePage($index + 1)" [class.active]="
+              currentPage === $index + 1
+            ">
+        {{ $index + 1 }}
+      </button>
+
+      }
+
+
+      <button class="page-btn" (click)="changePage(currentPage + 1)" [disabled]="
+            currentPage === totalPages
+          ">
+        下一頁
+      </button>
+
+    </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- 新增 / 修改帳號 Modal -->
+<!-- ================================================= -->
+
+@if (showModal) {
+
+<div class="modal-overlay" (click)="closeModal()">
+
+  <div class="account-modal" (click)="$event.stopPropagation()">
+
+
+    <!-- Modal 標題 -->
+
+    <div class="modal-header">
+
+      <div>
+
+        <h2>
+          {{
+          modalMode === 'add'
+          ? '新增帳號'
+          : '修改帳號'
+          }}
+        </h2>
+
+        <p>
+          {{
+          modalMode === 'add'
+          ? '建立新的使用者帳號'
+          : '修改使用者帳號資料'
+          }}
+        </p>
+
+      </div>
+
+
+      <button type="button" class="close-btn" (click)="closeModal()">
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- 表單 -->
+    <!-- ========================= -->
+
+    <form [formGroup]="accountForm" (ngSubmit)="saveAccount()">
+
+
+      <!-- 使用者名稱 -->
+
+      <div class="form-group">
+
+        <label>
+          使用者名稱
+        </label>
+
+        <input type="text" formControlName="userName" placeholder="請輸入使用者名稱">
+
+        @if (
+        accountForm.get('userName')?.invalid &&
+        accountForm.get('userName')?.touched
+        ) {
+
+        <small>
+          請輸入使用者名稱
+        </small>
+
+        }
+
+      </div>
+
+
+      <!-- 帳號 -->
+
+      <div class="form-group">
+
+        <label>
+          帳號
+        </label>
+
+        <input type="text" formControlName="account" placeholder="請輸入帳號">
+
+        @if (
+        accountForm.get('account')?.invalid &&
+        accountForm.get('account')?.touched
+        ) {
+
+        <small>
+          請輸入帳號
+        </small>
+
+        }
+
+      </div>
+
+
+      <!-- 密碼 -->
+
+      <div class="form-group">
+
+        <label>
+          密碼
+        </label>
+
+        <input type="password" formControlName="password" [placeholder]="modalMode === 'add' ? '請輸入密碼' : '留空表示不修改密碼'"
+          autocomplete="new-password">
+
+        @if (
+        accountForm.get('password')?.invalid &&
+        accountForm.get('password')?.touched
+        ) {
+
+        <small>
+          請輸入密碼
+        </small>
+
+        }
+
+      </div>
+
+
+      <!-- 權限 -->
+
+      <div class="form-group">
+
+        <label>
+          權限
+        </label>
+
+        <select formControlName="permissions">
+
+          <option value="user">
+            使用者
+          </option>
+
+          <option value="admin">
+            管理員
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- 狀態 -->
+
+      <div class="form-group">
+
+        <label>
+          狀態
+        </label>
+
+        <select formControlName="status" [disabled]="isCurrentUser({ account: accountForm.controls.account.value })">
+          <option value="active">啟用</option>
+          <option value="inactive">停用</option>
+        </select>
+
+      </div>
+
+
+      <!-- ========================= -->
+      <!-- 按鈕 -->
+      <!-- ========================= -->
+
+      <div class="modal-actions">
+
+        <button type="button" class="cancel-btn" (click)="closeModal()">
+          取消
+        </button>
+
+        <button type="submit" class="save-btn">
+          {{
+          modalMode === 'add'
+          ? '新增帳號'
+          : '儲存修改'
+          }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+}

@@ -1,0 +1,743 @@
+/* ==================================================
+   整個頁面
+================================================== */
+
+.management-page {
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 60px 30px 80px;
+  box-sizing: border-box;
+
+  background-color: #f8f1e7;
+  background-image:
+    linear-gradient(#eadfd2 1px, transparent 1px),
+    linear-gradient(90deg, #eadfd2 1px, transparent 1px);
+  background-size: 32px 32px;
+
+  font-family:
+    "Noto Sans TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    sans-serif;
+
+  color: #594a42;
+}
+
+
+/* ==================================================
+   頁面標題
+================================================== */
+
+.page-title {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-title-div h1 {
+  margin: 0;
+
+  color: #59443a;
+
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.page-title-div p {
+  margin: 8px 0 0;
+
+  color: #9b8274;
+  font-size: 14px;
+}
+
+
+/* ==================================================
+   新增按鈕
+================================================== */
+
+.add-account-btn {
+  padding: 12px 20px;
+
+  border: 1px solid #e89b6b;
+  border-radius: 10px;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.add-account-btn:hover {
+  background-color: #ce7848;
+  border-color: #ce7848;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 12px rgba(206, 120, 72, 0.18);
+}
+
+
+/* ==================================================
+   帳號容器
+================================================== */
+
+.account-container {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+
+  background-color: rgba(255, 253, 249, 0.96);
+
+  border: 1px solid #ead8c8;
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 25px rgba(119, 82, 58, 0.08);
+
+  overflow: hidden;
+}
+
+
+/* ==================================================
+   搜尋區
+================================================== */
+
+.search-area {
+  padding: 20px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #e5d5c7;
+}
+
+.search-box {
+  width: 350px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+
+  background-color: #fffdf9;
+
+  border: 1px solid #ddc8b8;
+  border-radius: 9px;
+
+  transition: 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: #e89b6b;
+
+  box-shadow:
+    0 0 0 3px rgba(232, 155, 107, 0.12);
+}
+
+.search-icon {
+  margin-right: 8px;
+
+  color: #b28d76;
+  font-size: 15px;
+}
+
+.search-box input {
+  width: 100%;
+
+  padding: 11px 5px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: #594a42;
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.account-count {
+  color: #9b8274;
+  font-size: 13px;
+}
+
+.account-count strong {
+  color: #c97847;
+}
+
+
+/* ==================================================
+   表格
+================================================== */
+
+.account-table {
+  width: 100%;
+}
+
+.table-header,
+.table-row {
+  display: grid;
+
+  grid-template-columns:
+    1.4fr
+    1.2fr
+    1fr
+    1fr
+    1.8fr;
+
+  align-items: center;
+}
+
+.table-header {
+  padding: 14px 24px;
+
+  background-color: #f8f3ee;
+
+  color: #80695c;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.table-row {
+  padding: 17px 24px;
+
+  border-top: 1px solid #eee6df;
+
+  color: #594a42;
+
+  font-size: 14px;
+
+  transition: 0.2s;
+}
+
+.table-row:hover {
+  background-color: #fffaf5;
+}
+
+
+/* ==================================================
+   使用者名稱
+================================================== */
+
+.user-name {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #60483d;
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background-color: #f3e0d1;
+  color: #b7673d;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   帳號
+================================================== */
+
+.account-name {
+  color: #806f63;
+  font-family: monospace;
+}
+
+
+/* ==================================================
+   權限
+================================================== */
+
+.permission {
+  display: inline-block;
+
+  padding: 5px 11px;
+
+  border-radius: 20px;
+
+  background-color: #f3eee9;
+  color: #806f63;
+
+  font-size: 12px;
+}
+
+.permission.admin {
+  background-color: #f8e4d2;
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   狀態
+================================================== */
+
+.status {
+  display: inline-block;
+
+  padding: 5px 11px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.active {
+  background-color: #e9f0e5;
+  color: #55785b;
+}
+
+.status.inactive {
+  background-color: #f1ece8;
+  color: #94857c;
+}
+
+
+/* ==================================================
+   操作
+================================================== */
+
+.action-area {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.edit-btn,
+.status-btn,
+.delete-btn {
+  padding: 7px 11px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+/* 修改 */
+
+.edit-btn {
+  border: 1px solid #ddc8b8;
+
+  background-color: #fffdf9;
+  color: #80695c;
+}
+
+.edit-btn:hover {
+  background-color: #fff3e8;
+  border-color: #d99262;
+  color: #b7673d;
+}
+
+
+/* 啟用 / 停用 */
+
+.status-btn {
+  border: 1px solid #ddc8b8;
+
+  background-color: #f8f3ee;
+  color: #806f63;
+}
+
+.status-btn:hover {
+  background-color: #eee7e1;
+  border-color: #d9a17e;
+}
+
+.status-btn.enable {
+  color: #55785b;
+}
+
+
+/* 刪除 */
+
+.delete-btn {
+  border: 1px solid #e0b9b0;
+
+  background-color: #fff5f3;
+  color: #b45f52;
+}
+
+.delete-btn:hover {
+  background-color: #f9e2de;
+  border-color: #d99a8d;
+}
+
+
+/* 自己的帳號 */
+
+.my-account {
+  padding: 7px 12px;
+
+  border-radius: 8px;
+
+  background-color: #f5eee7;
+  color: #8b6f5a;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   沒有資料
+================================================== */
+
+.empty-data {
+  padding: 60px 20px;
+
+  text-align: center;
+
+  color: #9b8274;
+}
+
+.empty-icon {
+  margin-bottom: 10px;
+
+  font-size: 35px;
+}
+
+.empty-data p {
+  margin: 0;
+}
+
+
+/* ==================================================
+   分頁
+================================================== */
+
+.pagination {
+  padding: 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  border-top: 1px solid #e5d5c7;
+}
+
+.page-btn,
+.page-number-btn {
+  min-width: 38px;
+  height: 38px;
+
+  border: 1px solid #ead8c8;
+  border-radius: 9px;
+
+  background-color: #fffdf9;
+  color: #80695c;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.page-btn {
+  padding: 0 13px;
+}
+
+.page-btn:hover:not(:disabled),
+.page-number-btn:hover {
+  background-color: #f8e4d2;
+  border-color: #df9a6a;
+  color: #b7673d;
+}
+
+.page-number-btn.active {
+  background-color: #e89b6b;
+  border-color: #e89b6b;
+  color: #ffffff;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* ==================================================
+   Modal 背景
+================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background-color: rgba(89, 74, 66, 0.45);
+
+  backdrop-filter: blur(2px);
+}
+
+
+/* ==================================================
+   Modal
+================================================== */
+
+.account-modal {
+  width: 100%;
+  max-width: 480px;
+
+  background-color: #fffdf9;
+
+  border: 1px solid #ead8c8;
+  border-radius: 16px;
+
+  box-shadow:
+    0 15px 50px rgba(119, 82, 58, 0.2);
+
+  overflow: hidden;
+
+  animation: modalShow 0.2s ease;
+}
+
+@keyframes modalShow {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==================================================
+   Modal Header
+================================================== */
+
+.modal-header {
+  padding: 22px 25px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #e5d5c7;
+}
+
+.modal-header h2 {
+  margin: 0;
+
+  color: #59443a;
+
+  font-size: 22px;
+}
+
+.modal-header p {
+  margin: 5px 0 0;
+
+  color: #9b8274;
+
+  font-size: 13px;
+}
+
+
+/* ==================================================
+   關閉按鈕
+================================================== */
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 50%;
+
+  background-color: #f5eee7;
+  color: #80695c;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  background-color: #f8e4d2;
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   表單
+================================================== */
+
+.account-modal form {
+  padding: 25px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #80695c;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 11px 13px;
+
+  border: 1px solid #ddc8b8;
+  border-radius: 9px;
+
+  outline: none;
+
+  background-color: #fffdf9;
+  color: #594a42;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition: 0.2s;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #d9a17e;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #e89b6b;
+
+  box-shadow:
+    0 0 0 3px rgba(232, 155, 107, 0.12);
+}
+
+.form-group small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #c75c5c;
+
+  font-size: 12px;
+}
+
+
+/* ==================================================
+   Modal 按鈕
+================================================== */
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+.cancel-btn,
+.save-btn {
+  padding: 11px 20px;
+
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+/* ==================================================
+   Modal 取消
+================================================== */
+
+.cancel-btn {
+  border: 1px solid #ddc8b8;
+
+  background-color: #fffdf9;
+  color: #80695c;
+}
+
+.cancel-btn:hover {
+  background-color: #f8e4d2;
+  border-color: #df9a6a;
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   Modal 儲存
+================================================== */
+
+.save-btn {
+  border: 1px solid #e89b6b;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background-color: #ce7848;
+  border-color: #ce7848;
+}

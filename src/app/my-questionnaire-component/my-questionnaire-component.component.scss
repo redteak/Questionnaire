@@ -1,0 +1,552 @@
+/* ==================================================
+   我的問券頁面
+================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #594a42;
+  background-color: #f8f1e7;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ==================================================
+   整個頁面
+================================================== */
+
+.my-survey-page {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 60px 30px 80px;
+
+  background-color: #f8f1e7;
+
+  background-image:
+    linear-gradient(#eadfd2 1px, transparent 1px),
+    linear-gradient(90deg, #eadfd2 1px, transparent 1px);
+
+  background-size: 32px 32px;
+}
+
+
+/* ==================================================
+   頁面標題
+================================================== */
+
+.page-title {
+  position: relative;
+
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto 38px;
+}
+
+.page-title h1 {
+  margin: 0 0 8px;
+
+  color: #59443a;
+
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.page-title p {
+  margin: 0;
+
+  color: #9b8274;
+
+  font-size: 14px;
+}
+
+
+/* ==================================================
+   標題區塊
+================================================== */
+
+.page-title-div {
+  width: 350px;
+  min-height: 120px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background-color: rgba(255, 253, 249, 0.96);
+
+  border: 1px solid #ead8c8;
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 25px rgba(119, 82, 58, 0.08);
+
+  text-align: center;
+}
+
+
+/* ==================================================
+   新增問卷按鈕
+================================================== */
+
+.add-survey-btn {
+  position: absolute;
+
+  left: calc(50% + 300px);
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  padding: 12px 20px;
+
+  border: 1px solid #e89b6b;
+  border-radius: 10px;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.add-survey-btn:hover {
+  background-color: #ce7848;
+  border-color: #ce7848;
+
+  transform: translateY(calc(-50% - 1px));
+
+  box-shadow:
+    0 5px 12px rgba(206, 120, 72, 0.18);
+}
+
+
+/* ==================================================
+   問券列表
+================================================== */
+
+.survey-list {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+
+/* ==================================================
+   單張問券
+================================================== */
+
+.survey-card {
+  width: 100%;
+  min-height: 110px;
+
+  margin: 0;
+  padding: 20px 24px;
+
+  display: flex;
+  align-items: center;
+
+  background-color: rgba(255, 252, 247, 0.97);
+
+  border: 1px solid #ead8c8;
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 25px rgba(119, 82, 58, 0.08);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.survey-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #e5a477;
+
+  box-shadow:
+    0 12px 30px rgba(119, 82, 58, 0.13);
+}
+
+
+/* ==================================================
+   問券資訊
+================================================== */
+
+.survey-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.survey-info h2 {
+  margin: 0 0 12px;
+
+  color: #60483d;
+
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ==================================================
+   日期資訊
+================================================== */
+
+.survey-detail {
+  display: flex;
+
+  gap: 24px;
+  flex-wrap: wrap;
+
+  color: #9a8575;
+
+  font-size: 13px;
+}
+
+
+/* ==================================================
+   問券狀態
+================================================== */
+
+.survey-status {
+  width: 120px;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+}
+
+.status {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px 14px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* 尚未開始 */
+
+.status.not-started {
+  background-color: #f1ece8;
+  color: #8b8178;
+}
+
+
+/* 進行中 */
+
+.status.active {
+  background-color: #f8e8d5;
+  color: #b96f48;
+}
+
+
+/* 已結束 */
+
+.status.expired,
+.status.closed {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+
+/* ==================================================
+   操作按鈕
+================================================== */
+
+.survey-action {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-left: 20px;
+}
+
+.survey-action button {
+  width: 100px;
+  min-width: 100px;
+  flex-shrink: 0;
+
+  height: 38px;
+  padding: 0 16px;
+
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+/* ==================================================
+   查看 / 預覽
+================================================== */
+
+.btn-view {
+  border: 1px solid #e89b6b;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+}
+
+.btn-view:hover {
+  background-color: #ce7848;
+  border-color: #ce7848;
+
+  box-shadow:
+    0 4px 10px rgba(206, 120, 72, 0.15);
+}
+
+
+/* ==================================================
+   編輯 / 查看回答 / 複製
+================================================== */
+
+.btn-edit {
+  border: 1px solid #ddc8b8;
+
+  background-color: #fffdf9;
+  color: #80695c;
+}
+
+.btn-edit:hover {
+  background-color: #fff3e8;
+
+  border-color: #d99262;
+
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   禁用按鈕
+================================================== */
+
+.btn-edit:disabled,
+.btn-view:disabled {
+  color: #aaa;
+
+  background-color: #f1f1f1;
+
+  border-color: #ddd;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* ==================================================
+   分頁
+================================================== */
+
+.pagination {
+  position: absolute;
+
+  bottom: 30px;
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+}
+
+.page-btn {
+  width: 50px;
+  height: 38px;
+
+  border: 1px solid #ead8c8;
+  border-radius: 9px;
+
+  background-color: rgba(255, 252, 247, 0.95);
+  color: #80695c;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.page-number-btn {
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid #ead8c8;
+  border-radius: 9px;
+
+  background-color: rgba(255, 252, 247, 0.95);
+  color: #80695c;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.page-btn:hover,
+.page-number-btn:hover {
+  background-color: #f8e4d2;
+
+  border-color: #df9a6a;
+
+  color: #b7673d;
+}
+
+.page-btn.active-page,
+.page-number-btn.active {
+  border-color: #e89b6b;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+}
+
+.page-btn.arrow-btn {
+  font-size: 22px;
+  color: #a47760;
+}
+
+
+/* ==================================================
+   沒有資料
+================================================== */
+
+.empty-data {
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+
+  padding: 60px 20px;
+
+  text-align: center;
+
+  background-color: rgba(255, 252, 247, 0.97);
+
+  border: 1px dashed #ddc8b8;
+  border-radius: 16px;
+
+  color: #9b8274;
+}
+
+.empty-icon {
+  margin-bottom: 10px;
+
+  font-size: 35px;
+}
+
+.empty-data p {
+  margin: 0;
+
+  font-size: 14px;
+}
+
+/* ==================================================
+   刪除問卷按鈕
+================================================== */
+
+.btn-delete {
+  height: 38px;
+  padding: 0 16px;
+
+  border: 1px solid #dc7373;
+  border-radius: 9px;
+
+  background-color: #dc7373;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #c94f4f;
+  border-color: #c94f4f;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 4px 10px rgba(201, 79, 79, 0.18);
+}
+
+.btn-delete:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-delete:disabled {
+  background-color: #e8caca;
+  border-color: #e8caca;
+  color: #ffffff;
+
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.status.not-published {
+  color: #6b7280;
+  background-color: #e5e7eb;
+  border: 1px solid #d1d5db;
+}

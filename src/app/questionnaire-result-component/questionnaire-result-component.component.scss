@@ -1,0 +1,590 @@
+ /* ==================================================
+    整個頁面
+ ================================================== */
+
+ .statistics-container {
+
+   width: 100%;
+   min-height: 100vh;
+
+   padding: 50px 20px 80px;
+
+   box-sizing: border-box;
+
+   /* ==============================
+     統一網站格子背景
+  ============================== */
+
+   background-color: #f8f1e7;
+
+   background-image:
+     linear-gradient(#eadfd2 1px, transparent 1px),
+     linear-gradient(90deg, #eadfd2 1px, transparent 1px);
+
+   background-size: 32px 32px;
+
+   font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+   color: #44372f;
+
+ }
+
+
+ /* ==================================================
+   問卷標題
+================================================== */
+
+ .survey-header {
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: center;
+
+   background: #ffffff;
+
+   padding: 28px 32px;
+
+   border-radius: 16px;
+
+   margin-bottom: 25px;
+
+   box-shadow:
+     0 4px 15px rgba(0, 0, 0, 0.06);
+
+ }
+
+
+ .survey-header h1 {
+
+   margin: 0 0 10px;
+
+   font-size: 28px;
+
+   color: #3f342c;
+
+ }
+
+
+ .survey-header p {
+
+   margin: 0;
+
+   color: #888;
+
+   font-size: 15px;
+
+ }
+
+
+ /* ==================================================
+   回答人數
+================================================== */
+
+ .answer-count {
+
+   display: flex;
+
+   align-items: baseline;
+
+   gap: 5px;
+
+   padding: 12px 20px;
+
+   background: #fff8f2;
+
+   border-radius: 10px;
+
+   color: #8b6b54;
+
+ }
+
+
+ .answer-count strong {
+
+   font-size: 28px;
+
+   color: #b9825d;
+
+ }
+
+
+ /* ==================================================
+   共用區塊
+================================================== */
+
+ .chart-section,
+ .question-statistics {
+
+   background: #ffffff;
+
+   border-radius: 16px;
+
+   padding: 28px 32px;
+
+   margin-bottom: 25px;
+
+   box-shadow:
+     0 4px 15px rgba(0, 0, 0, 0.06);
+
+ }
+
+
+ /* ==================================================
+   區塊標題
+================================================== */
+
+ .section-header,
+ .section-title {
+
+   display: flex;
+
+   justify-content: space-between;
+
+   align-items: center;
+
+   margin-bottom: 25px;
+
+ }
+
+
+ .section-header h2,
+ .section-title h2 {
+
+   margin: 0;
+
+   font-size: 21px;
+
+   color: #3f342c;
+
+ }
+
+
+ .section-title>span {
+
+   color: #999;
+
+   font-size: 14px;
+
+ }
+
+
+ /* ==================================================
+   圖表切換按鈕
+================================================== */
+
+ .chart-buttons {
+
+   display: flex;
+
+   gap: 10px;
+
+ }
+
+
+ .chart-buttons button {
+
+   padding: 9px 20px;
+
+   border: 1px solid #dbc8b8;
+
+   border-radius: 8px;
+
+   background: #fffaf5;
+
+   color: #66554a;
+
+   cursor: pointer;
+
+   transition: 0.2s;
+
+ }
+
+
+ .chart-buttons button:hover {
+
+   background: #f5e9df;
+
+ }
+
+
+ .chart-buttons button.active {
+
+   background: #c99f7b;
+
+   border-color: #c99f7b;
+
+   color: #ffffff;
+
+ }
+
+
+ /* ==================================================
+   題目選擇
+================================================== */
+
+ .chart-question {
+
+   display: flex;
+
+   align-items: center;
+
+   gap: 15px;
+
+   margin-bottom: 20px;
+
+ }
+
+
+ .chart-question label {
+
+   white-space: nowrap;
+
+   font-weight: bold;
+
+ }
+
+
+ .chart-question select {
+
+   flex: 1;
+
+   padding: 11px 14px;
+
+   border: 1px solid #dbc8b8;
+
+   border-radius: 8px;
+
+   background: #fffaf5;
+
+   color: #554940;
+
+   font-size: 15px;
+
+   outline: none;
+
+ }
+
+
+ /* ==================================================
+   目前題目
+================================================== */
+
+ .selected-question {
+
+   padding: 15px 18px;
+
+   margin-bottom: 25px;
+
+   background: #fff8f2;
+
+   border-left: 4px solid #c99f7b;
+
+   border-radius: 6px;
+
+   font-weight: bold;
+
+ }
+
+
+ /* ==================================================
+   Chart.js 圖表區
+================================================== */
+
+ .chart-container {
+
+   position: relative;
+
+   width: 100%;
+
+   max-width: 700px;
+
+   height: 500px;
+
+   margin: 0 auto;
+
+   padding: 20px;
+
+   background: #fcfaf8;
+
+   border-radius: 12px;
+
+ }
+
+
+ /* ==================================================
+   文字題提示
+================================================== */
+
+ .text-chart-message {
+
+   padding: 40px;
+
+   text-align: center;
+
+   background: #fcfaf8;
+
+   border-radius: 12px;
+
+   color: #888;
+
+ }
+
+
+ /* ==================================================
+   問題卡片
+================================================== */
+
+ .question-card {
+
+   background: #fcfaf8;
+
+   border: 1px solid #eee3db;
+
+   border-radius: 12px;
+
+   padding: 25px;
+
+   margin-bottom: 20px;
+
+ }
+
+
+ /* ==================================================
+   題目標題
+================================================== */
+
+ .question-header {
+
+   display: flex;
+
+   align-items: flex-start;
+
+   gap: 15px;
+
+   margin-bottom: 25px;
+
+ }
+
+
+ .question-number {
+
+   width: 32px;
+
+   height: 32px;
+
+   flex-shrink: 0;
+
+   display: flex;
+
+   justify-content: center;
+
+   align-items: center;
+
+   background: #c99f7b;
+
+   color: #ffffff;
+
+   border-radius: 50%;
+
+   font-weight: bold;
+
+ }
+
+
+ .question-header h3 {
+
+   margin: 3px 0 8px;
+
+   font-size: 17px;
+
+   color: #44372f;
+
+ }
+
+
+ .question-type {
+
+   display: inline-block;
+
+   padding: 3px 8px;
+
+   background: #f2e7de;
+
+   color: #8b6b54;
+
+   border-radius: 5px;
+
+   font-size: 12px;
+
+ }
+
+
+ /* ==================================================
+   統計結果
+================================================== */
+
+ .result-row {
+
+   display: grid;
+
+   grid-template-columns:
+     140px 1fr 100px;
+
+   align-items: center;
+
+   gap: 15px;
+
+   margin-bottom: 15px;
+
+ }
+
+
+ .result-option {
+
+   color: #554940;
+
+ }
+
+
+ .progress-background {
+
+   height: 20px;
+
+   background: #eee5de;
+
+   border-radius: 20px;
+
+   overflow: hidden;
+
+ }
+
+
+ .progress {
+
+   height: 100%;
+
+   background: #c99f7b;
+
+   border-radius: 20px;
+
+   transition: width 0.3s ease;
+
+ }
+
+
+ .result-count {
+
+   text-align: right;
+
+   color: #666;
+
+   white-space: nowrap;
+
+ }
+
+
+ .result-count strong {
+
+   color: #4b3b31;
+
+ }
+
+
+ .result-count span {
+
+   margin-left: 4px;
+
+   color: #999;
+
+   font-size: 13px;
+
+ }
+
+
+ /* ==================================================
+   文字答案
+================================================== */
+
+ .text-results {
+
+   display: flex;
+
+   flex-direction: column;
+
+   gap: 10px;
+
+ }
+
+
+ .text-answer {
+
+   padding: 14px 16px;
+
+   background: #ffffff;
+
+   border-left: 4px solid #c99f7b;
+
+   border-radius: 7px;
+
+ }
+
+
+ .text-user {
+
+   display: block;
+
+   margin-bottom: 5px;
+
+   color: #999;
+
+   font-size: 12px;
+
+ }
+
+
+ .text-answer p {
+
+   margin: 0;
+
+   color: #554940;
+
+   line-height: 1.6;
+
+ }
+
+
+ .no-answer {
+
+   padding: 20px;
+
+   text-align: center;
+
+   color: #999;
+
+   background: #ffffff;
+
+   border-radius: 8px;
+
+ }
+
+ .back-home {
+   display: flex;
+   justify-content: center;
+   margin: 30px 0;
+
+   button {
+     padding: 12px 30px;
+     border: none;
+     border-radius: 8px;
+     background-color: #8b6f5a;
+     color: white;
+     font-size: 16px;
+     cursor: pointer;
+     transition: 0.2s;
+
+     &:hover {
+       background-color: #705744;
+     }
+   }
+ }

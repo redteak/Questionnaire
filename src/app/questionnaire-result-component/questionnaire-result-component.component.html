@@ -1,0 +1,176 @@
+<div class="statistics-container">
+  <!-- 載入問卷結果時顯示提示 -->
+  @if (loading) {
+  <p>問卷結果載入中...</p>
+  } @else if (errorMessage) {
+  <!-- API 讀取失敗或問卷尚未結束時顯示錯誤 -->
+  <p class="error-message">{{ errorMessage }}</p>
+  } @else if (surveyData) {
+  <!-- 問卷標題與總回答人數 -->
+  <div class="survey-header">
+    <div>
+      <h1>{{ surveyData.title }}</h1>
+      <p>{{ surveyData.description }}</p>
+    </div>
+
+    <div class="answer-count">
+      <span>回答人數</span>
+      <strong>{{ totalAnswers }}</strong>
+      <span>人</span>
+    </div>
+  </div>
+
+  <!-- 統計圖表區 -->
+  <section class="chart-section">
+    <div class="section-header">
+      <h2>統計圖表</h2>
+      <!-- 切換圓餅圖與長條圖 -->
+      <div class="chart-buttons">
+        <button type="button" [class.active]="chartType === 'pie'" (click)="changeChartType('pie')">
+          圓餅圖
+        </button>
+        <button type="button" [class.active]="chartType === 'bar'" (click)="changeChartType('bar')">
+          長條圖
+        </button>
+      </div>
+    </div>
+
+    <!-- 選擇要查看的統計題目 -->
+    @if (surveyData.questions.length > 0) {
+    <div class="chart-question">
+      <label for="questionSelect">統計題目</label>
+      <select id="questionSelect" [(ngModel)]="selectedQuestionIndex" (change)="changeQuestion()">
+        @for (question of surveyData.questions; track question.questionId; let i = $index) {
+        <option [ngValue]="i">
+          第 {{ i + 1 }} 題：{{ question.title }}
+        </option>
+        }
+      </select>
+    </div>
+
+    <!-- 顯示目前選擇的題目 -->
+    @if (selectedQuestion; as question) {
+    <div class="selected-question">
+      {{ question.title }}
+    </div>
+
+    <!-- 選項題顯示統計圖表 -->
+    @if (question.type !== 'text') {
+    @if (selectedQuestionStatistics.length > 0) {
+    <div class="chart-container">
+      <canvas #chartCanvas></canvas>
+    </div>
+    } @else {
+    <div class="text-chart-message">
+      目前沒有可供統計的選項資料。
+    </div>
+    }
+    } @else {
+    <!-- 文字題不顯示圖表 -->
+    <div class="text-chart-message">
+      文字題無法使用圓餅圖或長條圖統計，請查看下方文字回答。
+    </div>
+    }
+    }
+    } @else {
+    <div class="text-chart-message">
+      這份問卷目前沒有題目。
+    </div>
+    }
+  </section>
+
+  <!-- 各題統計結果 -->
+  <section class="question-statistics">
+    <div class="section-title">
+      <h2>各問題統計結果</h2>
+      <span>共 {{ surveyData.questions.length }} 題</span>
+    </div>
+
+    <!-- 逐題顯示統計資料 -->
+    @for (question of surveyData.questions; track question.questionId; let i = $index) {
+    <div class="question-card">
+      <!-- 題目標題及題型 -->
+      <div class="question-header">
+        <div class="question-number">
+          {{ i + 1 }}
+        </div>
+        <div>
+          <h3>{{ question.title }}</h3>
+          <span class="question-type">
+            @if (question.type === 'text') {
+            文字題
+            } @else if (question.type === 'checkbox') {
+            複選題
+            } @else {
+            單選題
+            }
+          </span>
+        </div>
+      </div>
+
+      <!-- 單選題及複選題的選項統計 -->
+      @if (question.type !== 'text') {
+      <div class="question-result">
+        @for (item of getQuestionStatistics(i); track item.option) {
+        <div class="result-row">
+          <!-- 選項名稱 -->
+          <div class="result-option">
+            {{ item.option }}
+          </div>
+
+          <!-- 回答比例進度條 -->
+          <div class="result-progress">
+            <div class="progress-background">
+              <div class="progress" [style.width.%]="item.percentage">
+              </div>
+            </div>
+          </div>
+
+          <!-- 回答人數與百分比 -->
+          <div class="result-count">
+            <strong>{{ item.count }}</strong>
+            人
+            <span>{{ item.percentage }}%</span>
+          </div>
+        </div>
+        }
+
+        <!-- 沒有選項資料時顯示提示 -->
+        @if (getQuestionStatistics(i).length === 0) {
+        <div class="no-answer">
+          目前沒有選項統計資料。
+        </div>
+        }
+      </div>
+      } @else {
+      <!-- 文字題的回答內容 -->
+      <div class="text-results">
+        @for (answer of getTextAnswers(i); track $index) {
+        <div class="text-answer">
+          <span class="text-user">
+            回答 {{ $index + 1 }}
+          </span>
+          <p>{{ answer }}</p>
+        </div>
+        }
+
+        <!-- 沒有文字回答時顯示提示 -->
+        @if (getTextAnswers(i).length === 0) {
+        <div class="no-answer">
+          尚無文字回答
+        </div>
+        }
+      </div>
+      }
+    </div>
+    }
+  </section>
+
+  <!-- 返回首頁 -->
+  <div class="back-home">
+    <button type="button" routerLink="/home">
+      回首頁
+    </button>
+  </div>
+  }
+</div>

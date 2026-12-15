@@ -1,0 +1,579 @@
+/* ==================================================
+   整個頁面
+================================================== */
+
+.divBackground {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 60px 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #f8f1e7;
+  background-image:
+    linear-gradient(#eadfd2 1px, transparent 1px),
+    linear-gradient(90deg, #eadfd2 1px, transparent 1px);
+  background-size: 32px 32px;
+
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #594a42;
+}
+
+
+/* ==================================================
+   整個登入卡片
+================================================== */
+
+.loginblock {
+  width: 700px;
+  min-height: 400px;
+
+  display: flex;
+  overflow: hidden;
+
+  background-color: #fffdf9;
+
+  border: 1px solid #ead8c8;
+  border-radius: 20px;
+
+  box-shadow:
+    0 12px 35px rgba(119, 82, 58, 0.12);
+}
+
+
+/* ==================================================
+   左半邊
+================================================== */
+
+.login-left {
+  width: 50%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+
+  box-sizing: border-box;
+
+  background-color: #f3d5bd;
+  color: #59443a;
+
+  text-align: center;
+}
+
+
+/* Welcome */
+
+.login-left h1 {
+  margin: 0 0 15px;
+
+  color: #59443a;
+
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+
+/* 歡迎文字 */
+
+.login-left p {
+  margin: 5px 0;
+
+  color: #755747;
+
+  font-size: 22px;
+  font-weight: 600;
+}
+
+
+/* 說明 */
+
+.login-left .description {
+  margin-top: 20px;
+
+  color: #80695c;
+
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 400;
+
+  opacity: 0.8;
+}
+
+
+/* ==================================================
+   右半邊
+================================================== */
+
+.login-right {
+  width: 50%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 45px;
+
+  box-sizing: border-box;
+
+  background-color: #fffdf9;
+}
+
+
+/* 登入標題 */
+
+.login-right h2 {
+  margin: 0 0 25px;
+
+  color: #59443a;
+
+  font-size: 30px;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   Input 外層
+================================================== */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 18px;
+}
+
+
+/* Input 標題 */
+
+.input-group label {
+  margin-bottom: 7px;
+
+  color: #80695c;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* ==================================================
+   Input
+================================================== */
+
+.input-group input {
+  width: 100%;
+  height: 42px;
+
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #ddc8b8;
+  border-radius: 9px;
+
+  outline: none;
+
+  background-color: #fffdf9;
+  color: #594a42;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition: 0.2s;
+}
+
+.input-group input:hover {
+  border-color: #d9a17e;
+}
+
+.input-group input:focus {
+  border-color: #e89b6b;
+
+  box-shadow:
+    0 0 0 3px rgba(232, 155, 107, 0.12);
+}
+
+
+/* ==================================================
+   密碼
+================================================== */
+
+.password-group {
+  display: flex;
+  align-items: center;
+}
+
+.password-group input {
+  flex: 1;
+}
+
+.eye-btn {
+  width: 36px;
+  height: 42px;
+
+  margin-left: 6px;
+
+  border: 1px solid #ddc8b8;
+  border-radius: 9px;
+
+  background-color: #fffdf9;
+  color: #80695c;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.eye-btn:hover {
+  background-color: #fff3e8;
+  border-color: #d99262;
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   記住我 / 忘記密碼
+================================================== */
+
+.login-options {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  color: #927d70;
+
+  font-size: 13px;
+}
+
+
+/* 記住我 */
+
+.login-options label {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+
+/* 忘記密碼 */
+
+.login-options a {
+  color: #b7673d;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.login-options a:hover {
+  color: #ce7848;
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   登入按鈕
+================================================== */
+
+.login-btn {
+  width: 100%;
+  height: 45px;
+
+  border: 1px solid #e89b6b;
+  border-radius: 10px;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.login-btn:hover {
+  background-color: #ce7848;
+  border-color: #ce7848;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 5px 12px rgba(206, 120, 72, 0.2);
+}
+
+.login-btn:disabled {
+  background-color: #f1f1f1;
+  border-color: #ddd;
+  color: #aaa;
+
+  cursor: not-allowed;
+
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ==================================================
+   註冊文字
+================================================== */
+
+.register-text {
+  margin: 18px 0 0;
+
+  text-align: center;
+
+  color: #9b8274;
+
+  font-size: 13px;
+}
+
+.register-text a {
+  color: #b7673d;
+
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.register-text a:hover {
+  color: #ce7848;
+  text-decoration: underline;
+}
+
+
+/* ==================================================
+   Modal 背景
+================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(89, 74, 66, 0.45);
+
+  z-index: 1000;
+}
+
+
+/* ==================================================
+   註冊 Modal
+================================================== */
+
+.register-modal {
+  width: 420px;
+  max-width: 100%;
+
+  padding: 30px;
+
+  background-color: #fffdf9;
+
+  border: 1px solid #ead8c8;
+  border-radius: 16px;
+
+  box-shadow:
+    0 12px 35px rgba(119, 82, 58, 0.18);
+}
+
+
+/* ==================================================
+   Modal 標題
+================================================== */
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 25px;
+
+  h2 {
+    margin: 0 0 6px;
+
+    color: #59443a;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0;
+
+    color: #8b8178;
+    font-size: 13px;
+  }
+}
+
+
+/* ==================================================
+   關閉按鈕
+================================================== */
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: transparent;
+  color: #80695c;
+
+  font-size: 24px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  background-color: #f8e4d2;
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   Modal 表單
+================================================== */
+
+.form-group {
+  margin-bottom: 18px;
+
+  label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #80695c;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    span {
+      margin-left: 4px;
+      color: #c75c5c;
+    }
+  }
+
+  input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 13px;
+
+    border: 1px solid #ddc8b8;
+    border-radius: 9px;
+
+    background-color: #fffdf9;
+    color: #594a42;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s;
+  }
+
+  input:hover {
+    border-color: #d9a17e;
+  }
+
+  input:focus {
+    border-color: #e89b6b;
+
+    box-shadow:
+      0 0 0 3px rgba(232, 155, 107, 0.12);
+  }
+
+  small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #c75c5c;
+    font-size: 12px;
+  }
+}
+
+
+/* ==================================================
+   Modal 按鈕
+================================================== */
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 25px;
+
+  button {
+    padding: 10px 22px;
+
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+  }
+}
+
+
+/* ==================================================
+   Modal 取消
+================================================== */
+
+.cancel-btn {
+  border: 1px solid #ddc8b8;
+
+  background-color: #fffdf9;
+  color: #80695c;
+}
+
+.cancel-btn:hover {
+  background-color: #f8e4d2;
+  border-color: #df9a6a;
+  color: #b7673d;
+}
+
+
+/* ==================================================
+   Modal 註冊
+================================================== */
+
+.register-btn {
+  border: 1px solid #e89b6b;
+
+  background-color: #e89b6b;
+  color: #ffffff;
+}
+
+.register-btn:hover {
+  background-color: #ce7848;
+  border-color: #ce7848;
+}

@@ -1,0 +1,556 @@
+/* ==============================
+   問卷填寫頁面
+============================== */
+
+.survey-page {
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding: 50px 20px 80px;
+
+  box-sizing: border-box;
+
+  /* ==============================
+     統一網站格子背景
+  ============================== */
+
+  background-color: #f8f1e7;
+
+  background-image:
+
+    linear-gradient(#eadfd2 1px, transparent 1px),
+
+    linear-gradient(90deg, #eadfd2 1px, transparent 1px);
+
+  background-size: 32px 32px;
+
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+}
+
+
+/* ==============================
+   問卷白色本體
+============================== */
+
+.survey-container {
+
+  width: 100%;
+
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  padding: 40px 50px 50px;
+
+  box-sizing: border-box;
+
+  background-color: #fffdf9;
+
+  border: 1px solid #ead8c8;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 25px rgba(119, 92, 70, 0.10);
+
+}
+
+
+/* ==============================
+   問卷標題
+============================== */
+
+.survey-header {
+
+  text-align: center;
+
+  padding-bottom: 30px;
+
+  border-bottom: 1px solid #ead8c8;
+
+}
+
+
+/* 問卷圖示 */
+
+.survey-icon {
+
+  font-size: 42px;
+
+  margin-bottom: 10px;
+
+}
+
+
+/* 標題 */
+
+.survey-header h1 {
+
+  margin: 0;
+
+  color: #5f4636;
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+}
+
+
+/* 問卷介紹 */
+
+.survey-introduce {
+
+  margin: 12px 0 18px;
+
+  color: #8f7968;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+}
+
+
+/* 日期 */
+
+.survey-meta {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 12px 30px;
+  color: #a18c7c;
+  font-size: 13px;
+}
+
+
+/* ==============================
+   問卷內容
+============================== */
+
+.survey-content {
+
+  padding-top: 30px;
+
+}
+
+
+/* ==============================
+   單一題目
+============================== */
+
+.question-card {
+
+  padding: 25px 0;
+
+  border-bottom: 1px dashed #ead8c8;
+
+}
+
+
+/* 最後一題取消底線 */
+
+.question-card:last-child {
+
+  border-bottom: none;
+
+}
+
+
+/* ==============================
+   題目標題
+============================== */
+
+.question-title {
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+}
+
+
+/* 題號 */
+
+.question-number {
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 32px;
+
+  height: 32px;
+
+  border-radius: 50%;
+
+  background-color: #a98268;
+
+  color: #ffffff;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+
+/* 題目 */
+
+.question-title h2 {
+
+  margin: 5px 0 0;
+
+  color: #5f4636;
+
+  font-size: 17px;
+
+  font-weight: 600;
+
+  line-height: 1.6;
+
+}
+
+
+/* ==============================
+   題型標籤
+============================== */
+
+.question-type {
+
+  display: inline-block;
+
+  margin-left: 46px;
+
+  margin-bottom: 16px;
+
+  padding: 5px 12px;
+
+  background: #f5e9df;
+
+  color: #8b6b54;
+
+  border: 1px solid #ead8c8;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+}
+
+
+/* ==============================
+   選項
+============================== */
+
+.question-options {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding-left: 44px;
+
+}
+
+
+/* 單一選項 */
+
+.option {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-height: 40px;
+
+  padding: 8px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid transparent;
+
+  border-radius: 8px;
+
+  color: #6f5a4a;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+
+}
+
+
+/* 滑鼠移過去 */
+
+.option:hover {
+
+  background-color: #f8f1e7;
+
+  border-color: #ead8c8;
+
+}
+
+
+/* Radio */
+
+.option input {
+
+  width: 16px;
+
+  height: 16px;
+
+  accent-color: #a98268;
+
+  cursor: pointer;
+
+}
+
+
+/* ==============================
+   提交按鈕
+============================== */
+
+.survey-submit {
+
+  gap: 20px;
+
+  display: flex;
+
+  justify-content: center;
+
+  padding-top: 35px;
+
+}
+
+
+.submit-btn {
+
+  min-width: 160px;
+
+  padding: 12px 30px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background-color: #a98268;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+
+}
+
+
+.submit-btn:hover {
+
+  background-color: #8f6d56;
+
+}
+
+
+/* ==============================
+   文字答案輸入框
+============================== */
+
+.answer-input {
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d8c7b8;
+
+  border-radius: 8px;
+
+  background-color: #fffdf9;
+
+  font-size: 16px;
+
+  outline: none;
+
+}
+
+
+.answer-input:focus {
+
+  border-color: #a98b74;
+
+}
+
+
+/* ==============================
+   下拉選單
+============================== */
+
+select {
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 8px;
+
+  background-color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+}
+
+
+select:focus {
+
+  outline: none;
+
+  border-color: #b88b65;
+
+  box-shadow:
+    0 0 0 2px rgba(184, 139, 101, 0.15);
+
+}
+
+
+/* ==============================
+   一般答案
+============================== */
+
+.answer {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-height: 40px;
+
+  padding: 8px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid transparent;
+
+  border-radius: 8px;
+
+  color: #6f5a4a;
+
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+
+}
+
+
+/* ==============================
+   回答確認區
+============================== */
+
+.answer-preview {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  /*
+    跟上面的 .question-type 對齊
+    題號 32px + gap 12px = 44px
+    再加 2px 緩衝
+  */
+
+  margin-left: 46px;
+
+}
+
+
+/* 您的答案標籤 */
+
+.answer-preview span {
+
+  display: inline-block;
+
+  padding: 5px 12px;
+
+  color: #8b6b54;
+
+  border-radius: 6px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+}
+
+
+/* 實際答案 */
+
+.answer-preview strong {
+
+  color: #6f5a4a;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  line-height: 1.6;
+
+}
+
+.publish-status {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.publish-status.not-published {
+  color: #6b7280;
+  background-color: #e5e7eb;
+  border: 1px solid #d1d5db;
+}
+
+.publish-status.published {
+  color: #557451;
+  background-color: #e6efe2;
+  border: 1px solid #c9dcc2;
+}
